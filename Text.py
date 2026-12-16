@@ -8,8 +8,16 @@ def space_remover():
     return untranslated_text
 text = space_remover()
 new_text = []
-key_length = int(input("What is the length of the key?\n"))
-for character in range(0, 2112, (2112//key_length)):
-    new_text.append(text[character])
-    print(character)
+mini_text = []
+mini_mini_text = []
+for character in range(0, 2112, 24):
+    for i in range(0,24):
+        if i +character >= len(text):
+            break
+        mini_text.append(text[character+i])
+    new_text.append(mini_text)
+    mini_text = []
 print(new_text)
+for letter in range(0, 2112, 24):
+    for d in range(0,6):
+        
