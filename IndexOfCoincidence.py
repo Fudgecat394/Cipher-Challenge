@@ -32,7 +32,8 @@ def index_of_coincidence(text, period):
 ioc_values = []
 bars = []
 text = space_remover([*input("What is the text?\n")])
-for period in range(1, 30):
+limit = int(input("What is the limit?\n"))
+for period in range(1, limit):
     ioc_values.append(index_of_coincidence(text, period))
     bars.append(period)
 plt.bar(bars, ioc_values)
