@@ -4,7 +4,9 @@ alphabet = [["A", 0], ["B", 0], ["C", 0], ["D", 0], ["E", 0], ["F", 0], ["G", 0]
                 ["U", 0], ["V", 0], ["W", 0], ["X", 0], ["Y", 0], ["Z", 0], ["1", 0], ["2", 0], ["3", 0], ["4", 0], ["5",0], ["6",0], ["7",0], ["8",0], ["9",0],]
 character_count = 0
 cipher_text = input("What is the cipher text?\n")
-for character in range(len(cipher_text)):
+period = int(input("What period?\n"))
+starting_index = int(input("What is the starting index?\n"))
+for character in range(starting_index,len(cipher_text),period):
   if cipher_text[character] != " ":
     character_count = character_count + 1
   for letter in range(len(alphabet)):
