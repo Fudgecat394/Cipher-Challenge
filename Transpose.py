@@ -20,7 +20,7 @@ def index_of_coincidence(text, period):
     ioc = (ioc*26)/period
     return ioc
 
-key = [0,2,4,1,3,5]
+key = [0,1,2,3,4,5]
 text = [*input()]
 def translate(untranslated_text, key):
     translated_text = []
@@ -37,18 +37,19 @@ def translate(untranslated_text, key):
 def polybius(text):
     for i in range(0, len(text)):
         text[i] = int(text[i])
-    square = [["A", "B", "C", "D", "E", "F"], ["G", "H", "I", "J", "K", "L"], ["M", "N", "O", "P", "Q", "R"],
-              ["S", "T", "U", "V", "W", "X"], ["Y", "Z", "0", "1", "2", "3"], ["4", "5", "6", "7", "8", "9", ]]
+    square = [["A", "B", "C", "D", "E"], ["F", "G", "H", "I", "J"], ["K", "L", "M", "N", "O"],
+              ["P", "Q", "R", "S", "T"], ["U", "V", "W", "X", "Y"], ["Z", "1", "2", "3", "4"]]
     new_text = []
     for letter in range(0, len(text), 2):
-        new_text.append(square[text[letter] - 1][text[letter + 1] - 1])
+        if  text[letter] == 6:
+            return("No")
+        else:
+            new_text.append(square[text[letter+1] - 1][text[letter] - 1])
     return "".join(new_text)
 ioc = 0
 for keys in permutations(key):
     untranslated_text = translate(text,keys)
     translated_text = polybius(untranslated_text)
     ioc = index_of_coincidence(translated_text, 1)
-    if ioc>1.58:
-        print(translated_text)
-        print(ioc)
-        print(keys)
+    if translated_text != "No":
+        print("".join(map(str,untranslated_text)))

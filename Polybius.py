@@ -16,8 +16,8 @@ for i in range(0, len(text)):
     text[i] = int(text[i])
 alphabet = ["A","B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
 #square = square_maker(6, 6)
-square = [["A", "B", "C", "D", "E", "F"], ["G", "H", "I", "J", "K", "L"], ["M", "N", "O", "P", "Q", "R"], ["S", "T", "U", "V", "W", "X"], ["Y", "Z", "0", "1", "2", "3"], ["4", "5", "6", "7", "8", "9", ]]
+square = [["A", "B", "C", "D", "E"], ["F", "G", "H", "I", "J"], ["K", "L", "M", "N", "O"], ["P", "Q", "R", "S", "T"], ["U", "V", "W", "X", "Y"],["Z", "1", "2", "3", "4"]]
 new_text = []
 for letter in range(0, len(text),2):
-    new_text.append(square[text[letter]-1][text[letter+1]-1])
+    new_text.append(square[text[letter+1]-1][text[letter]-1])
 print("".join(new_text))
